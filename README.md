@@ -28,7 +28,19 @@ Claude Desktop / Claude Code:
 {"mcpServers": {"flait": {"type": "http", "url": "https://flait-agent-production.up.railway.app/mcp/"}}}
 ```
 
-Tools: `find_deals` · `is_good_deal` · `pos_arbitrage` · `route_history`
+**READ tools (free):** `is_good_deal` · `find_deals` · `route_history` · `pos_arbitrage`
+
+**ACT tools (guarded):** `set_watch` — your agent creates a standing watch on ANY route
+(watching a route starts price collection on it), optionally armed to **auto-book when
+the price hits**, with the user's spend cap enforced · `watch_status` — poll a watch and
+its bookings with the key `set_watch` returns.
+
+> **Writes are guarded.** Auto-booking never fires silently: the human always gets a
+> "booking in 30 minutes" email with a stop button first, spend is hard-capped at their
+> number, and one watch books at most one flight. Your agent can also register a
+> `webhook_url` and receive signed lifecycle events:
+> `hit` / `booking_scheduled` / `booked` / `booking_failed` / `booking_stopped`.
+> (Booking is in beta test mode — no real charges.)
 
 Per-platform setup (Hermes config, OpenClaw, example agent missions): see
 **[AGENTS.md](AGENTS.md)**.
@@ -42,7 +54,8 @@ Full OpenAPI schema at [`/openapi.json`](https://flait-agent-production.up.railw
 | `GET /v1/score?origin=&destination=&price_usd=` | Is this price good? (the oracle) |
 | `GET /v1/deals` | Best current deals vs each route's typical price |
 | `GET /v1/history/{origin}/{destination}` | Daily price history for a route |
-| `POST /v1/intents` | Standing intent: watch a route, get emailed when it drops |
+| `POST /v1/intents` | Set a watch (mandate fields = auto-book; `webhook_url` = agent callbacks) |
+| `GET /v1/watch/status?k=` | Watch + booking status for a status_key |
 
 ## Humans welcome too
 
