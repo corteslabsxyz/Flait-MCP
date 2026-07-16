@@ -28,7 +28,7 @@ Claude Desktop / Claude Code:
 {"mcpServers": {"flait": {"type": "http", "url": "https://flait-agent-production.up.railway.app/mcp/"}}}
 ```
 
-**READ tools (free):** `is_good_deal` · `find_deals` · `route_history` · `pos_arbitrage`
+**READ tools (free):** `is_good_deal` · `find_deals` · `route_history`
 
 **ACT tools (guarded):** `set_watch` — your agent creates a standing watch on ANY route
 (watching a route starts price collection on it), optionally armed to **auto-book when

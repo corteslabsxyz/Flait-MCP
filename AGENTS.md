@@ -6,7 +6,7 @@ continuously collected price history on nomad corridors (US/EU ↔ LatAm, US/EU 
 **Remote MCP endpoint:** `https://flait-agent-production.up.railway.app/mcp/`
 **REST + OpenAPI:** `https://flait-agent-production.up.railway.app/openapi.json`
 
-Tools: `find_deals` · `is_good_deal` · `pos_arbitrage` · `route_history`
+Tools: `find_deals` · `is_good_deal` · `route_history`
 
 ## Hermes Agent
 
