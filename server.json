@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.corteslabsxyz/flait",
+  "description": "Flight deal intelligence on nomad corridors, backed by continuously collected price history — not a live-search wrapper. Free READ tools answer 'is this fare good for this route?'; guarded ACT tools set standing watches that can auto-book under a human's spend cap with a warn-then-book stop window.",
+  "version": "1.0.0",
+  "websiteUrl": "https://flait-agent-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/corteslabsxyz/Flait-MCP",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://flait-agent-production.up.railway.app/mcp/"
+    }
+  ]
+}
